@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<style>
+.checkout-section {
+    background: #f8f3eb;
+    padding: 50px 15px;
+    min-height: 80vh;
+}
+
+.checkout-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.checkout-title {
+    color: #4b2e20;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.checkout-btn {
+    background: #4b2e20;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.checkout-btn:hover {
+    background: #8b542e;
+}
+</style>
+
+<div class="checkout-section">
+    <div class="container">
+        <h2 class="checkout-title">Checkout ☕</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-7">
+                <div class="checkout-card">
+                    <h4 class="checkout-title">Delivery Details</h4>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name"
+                               class="form-control mb-3"
+                               placeholder="Enter your name" required>
+
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="phone"
+                               class="form-control mb-3"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}" maxlength="10"
+                               required>
+
+                        <label class="form-label">Delivery Address</label>
+                        <textarea name="address"
+                                  class="form-control mb-4"
+                                  rows="4"
+                                  placeholder="Enter your full address"
+                                  required></textarea>
+
+                        <button type="submit" class="checkout-btn">
+                            Continue to Payment →
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="checkout-card">
+                    <h4 class="checkout-title">Order Summary</h4>
+
+                    {% for item in products %}
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                        <strong>₹{{ item.subtotal }}</strong>
+                    </div>
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <h5>Total Amount</h5>
+                        <h5 style="color:#8b542e;">₹{{ total }}</h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

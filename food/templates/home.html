@@ -1,0 +1,198 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #2b1710, #65412d);
+        color: #fff;
+        padding: 65px 25px;
+        border-radius: 18px;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+    .hero p {
+        color: #f0dfd0;
+        font-size: 17px;
+    }
+
+    .search-box {
+        max-width: 550px;
+        margin: 25px auto;
+    }
+
+    .coffee-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,.09);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .coffee-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 22px rgba(0,0,0,.15);
+    }
+
+    .coffee-card img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .coffee-card .card-body {
+        padding: 20px;
+    }
+
+    .coffee-price {
+        color: #7b4228;
+        font-size: 21px;
+        font-weight: bold;
+    }
+
+    .shop-btn {
+        background: #543322;
+        color: white;
+        border: none;
+        padding: 10px 17px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .shop-btn:hover {
+        background: #8a5638;
+        color: white;
+    }
+
+    .outline-btn {
+        border: 1px solid #543322;
+        color: #543322;
+        padding: 9px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .outline-btn:hover {
+        background: #543322;
+        color: white;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <section class="hero">
+        <h1>Feel Good Coffee ☕</h1>
+        <p>Every cup tells a beautiful story.</p>
+        <p>Discover your favourite coffee and enjoy every sip!</p>
+    </section>
+
+    <form method="GET" action="{% url 'home' %}" class="search-box">
+        <div class="input-group">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search your favourite coffee..."
+                value="{{ search_query }}"
+            >
+            <button class="shop-btn" type="submit">Search</button>
+        </div>
+    </form>
+
+<div class="text-center mb-4">
+
+    <h5 class="mb-3">Explore Categories</h5>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+
+        <a href="{% url 'home' %}"
+           class="shop-btn">
+            All Coffees
+        </a>
+
+        {% for cat in categories %}
+        <a href="?category={{ cat|urlencode }}"
+           class="{% if selected_category == cat %}shop-btn{% else %}outline-btn{% endif %}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <h2 class="text-center mb-4">Our Coffee Collection</h2>
+
+    <div class="row g-4">
+
+        {% for product in coffee %}
+        <div class="col-md-4 col-sm-6">
+
+            <div class="card coffee-card">
+
+                <img src="{{ product.image }}"
+                     alt="{{ product.name }}"
+                     onerror="this.src='https://placehold.co/600x400?text=Coffee'">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">{{ product.name }}</h5>
+
+                    <p class="coffee-price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <p class="text-muted">
+                        {% if product.quantity > 0 %}
+                            In Stock: {{ product.quantity }}
+                        {% else %}
+                            Out of Stock
+                        {% endif %}
+                    </p>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="outline-btn">
+                            View Details
+                        </a>
+
+                        {% if product.quantity > 0 %}
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="shop-btn">
+                            Buy Now
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4>No coffee products found 😕</h4>
+            <p>Try searching with another coffee name.</p>
+            <a href="{% url 'home' %}" class="shop-btn">
+                View All Products
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

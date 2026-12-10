@@ -1,0 +1,163 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Cart | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<style>
+.cart-section {
+    background: #f8f3eb;
+    padding: 50px 15px;
+    min-height: 75vh;
+}
+
+.cart-title {
+    color: #4b2e20;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.cart-item {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.cart-name {
+    color: #4b2e20;
+    font-weight: 700;
+}
+
+.remove-btn {
+    background: #a83232;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.remove-btn:hover {
+    background: #7c2020;
+    color: white;
+}
+
+.total-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: right;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.shop-btn {
+    background: #4b2e20;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+</style>
+
+<div class="cart-section">
+    <div class="container">
+
+        <h2 class="cart-title">My Shopping Cart 🛒</h2>
+
+        {% for item in products %}
+        <div class="cart-item">
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+                    <h5 class="cart-name">{{ item.product.name }}</h5>
+                    <p>Price: ₹{{ item.product.price }}</p>
+                    
+<form method="POST" action="{% url 'update_cart' item.product.id %}"
+      class="d-flex align-items-center gap-2 mb-3">
+    {% csrf_token %}
+
+    <button type="button" class="btn btn-dark"
+            onclick="changeCartQty(this, -1)">−</button>
+
+    <input type="number" name="quantity"
+           value="{{ item.quantity }}"
+           min="1"
+           max="{{ item.product.quantity }}"
+           class="form-control text-center"
+           style="width:75px;">
+
+    <button type="button" class="btn btn-dark"
+            onclick="changeCartQty(this, 1)">+</button>
+
+    <button type="submit" class="btn btn-success">
+        Update
+    </button>
+</form>
+
+                </div>
+
+                <div class="col-md-3">
+                    <h5>₹{{ item.subtotal }}</h5>
+                </div>
+
+                <div class="col-md-3 text-md-end">
+                    <a href="{% url 'remove_from_cart' item.product.id %}"
+                       class="remove-btn"
+                       onclick="return confirm('Remove this coffee from your cart?')">
+                        🗑 Remove
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="text-center p-5 bg-white rounded-4">
+            <h3>Your Cart is Empty ☕</h3>
+            <p>Looks like you haven't added any coffee yet!</p>
+            <a href="{% url 'home' %}" class="shop-btn">
+                Continue Shopping
+            </a>
+        </div>
+        {% endfor %}
+
+        {% if products %}
+        
+<div class="total-box mt-4">
+    <h4 class="cart-title">Total: ₹{{ total }}</h4>
+
+    <div class="d-flex justify-content-end gap-3 flex-wrap">
+        <a href="{% url 'home' %}" class="shop-btn">
+            Continue Shopping
+        </a>
+
+        <a href="{% url 'checkout' %}" class="shop-btn">
+            Proceed to Checkout →
+        </a>
+    </div>
+</div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
+
+<script>
+function changeCartQty(button, change) {
+    const input = button.parentElement.querySelector('input');
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const newValue = Number(input.value) + change;
+
+    if (newValue >= min && newValue <= max) {
+        input.value = newValue;
+    }
+}
+</script>
+

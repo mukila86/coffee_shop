@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+{% block title %}Contact Us | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<style>
+.contact-section {
+    background: #f8f3eb;
+    padding: 65px 15px;
+    min-height: 75vh;
+}
+.contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+.contact-title {
+    color: #4b2e20;
+    font-weight: 800;
+}
+.contact-btn {
+    background: #4b2e20;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+}
+.contact-btn:hover {
+    background: #8b542e;
+    color: white;
+}
+</style>
+
+<div class="contact-section">
+    <div class="container">
+
+        <h1 class="contact-title text-center mb-2">
+            Get In Touch ☕
+        </h1>
+        <p class="text-center mb-5">
+            We'd love to hear from you!
+        </p>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="contact-card">
+                    <h4 class="contact-title mb-4">
+                        Send Us a Message
+                    </h4>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control mb-3"
+                               placeholder="Enter your name" required>
+
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control mb-3"
+                               placeholder="Enter your email" required>
+
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control mb-3"
+                               placeholder="Enter subject" required>
+
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control mb-4" rows="5"
+                                  placeholder="Write your message..."
+                                  required></textarea>
+
+                        <button type="submit" class="contact-btn">
+                            Send Message →
+                        </button>
+                    </form>
+
+                    <p class="text-muted small mt-3">
+                        Contact form design only. Message submission
+                        will be connected in a later step.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

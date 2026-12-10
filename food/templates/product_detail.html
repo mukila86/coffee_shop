@@ -1,0 +1,217 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<style>
+.product-section {
+    background: #f8f3eb;
+    padding: 65px 20px;
+    min-height: 80vh;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(65, 39, 20, 0.12);
+    padding: 25px;
+}
+
+.product-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.product-info {
+    padding: 25px 30px;
+}
+
+.product-label {
+    color: #a16b3c;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.product-name {
+    color: #3b2418;
+    font-size: 38px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.product-price {
+    color: #8b542e;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stock-text {
+    color: #47734a;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.quantity-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.quantity-box button {
+    background: #4b2e20;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+}
+
+.quantity-box input {
+    width: 75px;
+    height: 40px;
+    text-align: center;
+    border: 1px solid #d8c8b8;
+    border-radius: 8px;
+}
+
+.coffee-add-btn {
+    background: #4b2e20;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 28px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.coffee-add-btn:hover {
+    background: #8b542e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    color: #4b2e20;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .product-image {
+        height: 280px;
+    }
+    .product-info {
+        padding: 20px 5px;
+    }
+    .product-name {
+        font-size: 29px;
+    }
+}
+</style>
+
+<div class="product-section">
+    <div class="container">
+
+        <a href="{% url 'home' %}" class="back-btn">
+            ← Back to Coffee Collection
+        </a>
+
+        <div class="product-card">
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+                    <img src="{{ product.image }}"
+                         class="product-image"
+                         alt="{{ product.name }}">
+                </div>
+
+                <div class="col-md-6">
+                    <div class="product-info">
+
+                        <span class="product-label">
+                            FEEL GOOD COFFEE
+                        </span>
+
+                        <h1 class="product-name">
+                            {{ product.name }}
+                        </h1>
+
+                        <p class="product-price">
+                            ₹{{ product.price }}
+                        </p>
+
+                        <p class="stock-text">
+                            ✓ {{ product.quantity }} cups available
+                        </p>
+
+                        <p>
+                            Enjoy the rich aroma and delicious taste
+                            of our carefully selected coffee.
+                        </p>
+
+                        {% if error %}
+                            <div class="alert alert-danger">
+                                {{ error }}
+                            </div>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+
+                            <label class="fw-bold">Select Quantity</label>
+
+                            <div class="quantity-box">
+                                <button type="button"
+                                        onclick="changeQuantity(-1)">−</button>
+
+                                <input type="number"
+                                       id="quantity"
+                                       name="quantity"
+                                       value="1"
+                                       min="1"
+                                       max="{{ product.quantity }}">
+
+                                <button type="button"
+                                        onclick="changeQuantity(1)">+</button>
+                            </div>
+
+                            <button type="submit"
+                                    class="coffee-add-btn">
+                                Add to Cart 🛒
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function changeQuantity(change) {
+    const input = document.getElementById("quantity");
+    const min = Number(input.min);
+    const max = Number(input.max);
+    let value = Number(input.value) + change;
+
+    if (value >= min && value <= max) {
+        input.value = value;
+    }
+}
+</script>
+
+{% endblock %}

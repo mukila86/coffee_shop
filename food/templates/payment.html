@@ -1,0 +1,55 @@
+
+{% extends 'base.html' %}
+{% block title %}Payment | Feel Good Coffee{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h2 class="text-center mb-4" style="color:#4b2e20;">
+                    Choose Payment Method ☕
+                </h2>
+
+                <p><strong>Name:</strong> {{ checkout_details.name }}</p>
+                <p><strong>Phone:</strong> {{ checkout_details.phone }}</p>
+                <p><strong>Address:</strong> {{ checkout_details.address }}</p>
+
+                <hr>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <label class="d-block border rounded-3 p-3 mb-3">
+                        <input type="radio" name="payment_method"
+                               value="COD" required>
+                        🚚 Cash on Delivery
+                    </label>
+
+                    <label class="d-block border rounded-3 p-3 mb-3">
+                        <input type="radio" name="payment_method"
+                               value="UPI">
+                        📱 UPI Payment (Demo)
+                    </label>
+
+                    <label class="d-block border rounded-3 p-3 mb-4">
+                        <input type="radio" name="payment_method"
+                               value="CARD">
+                        💳 Card Payment (Demo)
+                    </label>
+
+                    <button type="submit"
+                            class="btn w-100 text-white py-3"
+                            style="background:#4b2e20;">
+                        Confirm Order →
+                    </button>
+                </form>
+
+                <p class="text-muted small mt-3 text-center">
+                    Demo checkout only. No actual payment is processed.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

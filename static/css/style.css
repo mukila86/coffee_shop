@@ -1,0 +1,224 @@
+
+/* MOBILE RESPONSIVE DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    max-width: 100%;
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    max-width: 100%;
+}
+
+/* =================================
+   TABLET AND MOBILE VIEW
+================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .navbar-nav {
+        padding-top: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 5px;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    .btn {
+        max-width: 100%;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+/* =================================
+   SMALL MOBILE VIEW
+================================= */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   COFFEE PRODUCT CARDS
+================================= */
+
+.coffee-card {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.coffee-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.coffee-card .card-body {
+    padding: 15px;
+}
+
+.coffee-card .card-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.coffee-card .d-flex {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.coffee-card .outline-btn,
+.coffee-card .shop-btn {
+    text-align: center;
+}
+
+/* =================================
+   MOBILE PRODUCT VIEW
+================================= */
+
+@media (max-width: 576px) {
+
+    .coffee-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .coffee-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .coffee-card .card-body {
+        padding: 12px;
+    }
+
+    .coffee-card .card-title {
+        font-size: 17px;
+    }
+
+    .coffee-card .coffee-price {
+        font-size: 17px;
+    }
+
+    .coffee-card .d-flex {
+        display: flex;
+        gap: 8px;
+    }
+
+    .coffee-card .outline-btn,
+    .coffee-card .shop-btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* =================================
+   TABLET PRODUCT VIEW
+================================= */
+
+@media (min-width: 577px) and (max-width: 991px) {
+
+    .coffee-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .coffee-card .card-title {
+        font-size: 17px;
+    }
+
+}

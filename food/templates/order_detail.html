@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Order Details | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    
+<div class="mb-4">
+    <h2 class="coffee-heading">Order #{{ order.id }}</h2>
+    <p class="text-muted">
+        Thank you for choosing Feel Good Coffee!
+    </p>
+
+    {% if order.status == 'Pending' %}
+        <span class="badge bg-warning text-dark fs-6">
+            Order Pending
+        </span>
+    {% elif order.status == 'Confirmed' %}
+        <span class="badge bg-primary fs-6">
+            Order Confirmed
+        </span>
+    {% elif order.status == 'Shipped' %}
+        <span class="badge bg-info text-dark fs-6">
+            Order Shipped
+        </span>
+    {% elif order.status == 'Delivered' %}
+        <span class="badge bg-success fs-6">
+            Order Delivered
+        </span>
+    {% elif order.status == 'Cancelled' %}
+        <span class="badge bg-danger fs-6">
+            Order Cancelled
+        </span>
+    {% endif %}
+</div>
+
+
+    <!-- ORDER INFORMATION -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Order Information</h5>
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            
+{% if order.status != 'Cancelled' %}
+    <p>
+        <strong>Estimated Delivery:</strong>
+        {{ estimated_delivery|date:"d M Y" }}
+    </p>
+{% else %}
+    <p class="text-danger">
+        <strong>Delivery:</strong> Order cancelled.
+    </p>
+{% endif %}
+
+            <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ order.total_amount|floatformat:2 }}</p>
+        </div>
+    </div>
+
+    <!-- CUSTOMER INFORMATION -->
+    <div class="card shadow-sm mb-4">
+
+<!-- ORDER TRACKING TIMELINE -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="mb-4">Order Tracking</h5>
+
+        {% if order.status == 'Cancelled' %}
+
+            <div class="alert alert-danger mb-0">
+                Your order has been cancelled.
+            </div>
+
+        {% else %}
+
+            <div class="d-flex justify-content-between text-center">
+
+                <div class="flex-fill">
+                    <div class="rounded-circle bg-success text-white mx-auto mb-2"
+                         style="width:35px;height:35px;line-height:35px;">
+                        ✓
+                    </div>
+                    <small>Pending</small>
+                </div>
+
+                <div class="flex-fill">
+                    <div class="rounded-circle {% if order.status == 'Confirmed' or order.status == 'Shipped' or order.status == 'Delivered' %}bg-success{% else %}bg-secondary{% endif %} text-white mx-auto mb-2"
+                         style="width:35px;height:35px;line-height:35px;">
+                        ✓
+                    </div>
+                    <small>Confirmed</small>
+                </div>
+
+                <div class="flex-fill">
+                    <div class="rounded-circle {% if order.status == 'Shipped' or order.status == 'Delivered' %}bg-success{% else %}bg-secondary{% endif %} text-white mx-auto mb-2"
+                         style="width:35px;height:35px;line-height:35px;">
+                        ✓
+                    </div>
+                    <small>Shipped</small>
+                </div>
+
+                <div class="flex-fill">
+                    <div class="rounded-circle {% if order.status == 'Delivered' %}bg-success{% else %}bg-secondary{% endif %} text-white mx-auto mb-2"
+                         style="width:35px;height:35px;line-height:35px;">
+                        ✓
+                    </div>
+                    <small>Delivered</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted text-center mt-3 mb-0">
+                Current Status: <strong>{{ order.status }}</strong>
+            </p>
+
+        {% endif %}
+    </div>
+</div>
+
+        <div class="card-body">
+            <h5>Delivery Information</h5>
+            <p><strong>Name:</strong> {{ order.customer_name }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+        </div>
+    </div>
+
+    <!-- ORDERED PRODUCTS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Ordered Products</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.price|floatformat:2 }}</td>
+                            <td>₹{{ item.subtotal|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+{% if order.status == 'Pending' or order.status == 'Confirmed' %}
+
+    <form method="POST"
+          action="{% url 'cancel_order' order.id %}"
+          class="mb-3"
+          onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            Cancel Order
+        </button>
+
+    </form>
+
+{% endif %}
+
+    <a href="{% url 'my_orders' %}" class="btn btn-success">
+        Back to My Orders
+    </a>
+
+</div>
+
+{% endblock %}

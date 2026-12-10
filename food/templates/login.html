@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+{% block title %}Login | Feel Good Coffee{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-4 p-4">
+
+                <h2 class="text-center mb-4"
+                    style="color:#4b2e20;">Welcome Back ☕</h2>
+
+                {% for message in messages %}
+                    <div class="alert alert-danger">{{ message }}</div>
+                {% endfor %}
+
+                <form method="POST">
+                    <input type="hidden" name="next" value="{{ next }}">
+                    {% csrf_token %}
+
+                    <label>Username</label>
+                    <input type="text" name="username"
+                           class="form-control mb-3" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           class="form-control mb-4" required>
+
+                    <button type="submit"
+                            class="btn w-100 text-white"
+                            style="background:#4b2e20;">
+                        Login
+                    </button>
+                </form>
+
+                <p class="text-center mt-3">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Register</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
